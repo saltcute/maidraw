@@ -1,4 +1,4 @@
-import { BACKGROUND_FIT, BackgroundModule } from "@common/painter/modules/background";
+import { BackgroundModule } from "@common/painter/modules/background";
 import type { DrawLayout } from "@common/painter/painter";
 import type { Theme } from "@common/painter/theme";
 import type { CanvasRenderingContext2D } from "canvas";
@@ -7,29 +7,23 @@ import z from "zod/v4";
 /**
  * Background of the official website of CHUNITHM Mate PLUS, recreated from its layers.
  *
- * The layers are laid out like the website, for a viewport as wide as the region.
- * With the `extend` fit, a region taller than the website splits the layers at the middle,
- * so the decorations stay in the corners while the large circle stretches into a stadium.
+ * Laid out like the website does for a viewport of the size of the region: every illustrated layer scales to cover the region,
+ * the bubbles are placed relative to its size, and the comments and the ticker have a fixed size.
  */
 export class MatePlusBackgroundModule extends BackgroundModule {
     /**
-     * Viewport of the website the layers are designed for, in CSS pixels. Fixed sizes of the website are relative to its width.
+     * Size of a CSS pixel of the website, as on a high density display.
      */
-    private static readonly VIEWPORT = { width: 1400, height: 788 };
-    /**
-     * Row the layers split at. Only the outline of the circle crosses this row of the frame.
-     */
-    private static readonly SPLIT_ROW = 435;
+    private static readonly PIXEL_RATIO = 2;
 
     public static readonly SCHEMA = BackgroundModule.ELEMENT.extend({
         type: z.literal("background-mateplus"),
-        fit: BACKGROUND_FIT.default("extend"),
         /**
          * Column of chat lines on the left.
          */
         comments: z.boolean().default(true),
         /**
-         * Speech bubbles on the right, centered on the region.
+         * Speech bubbles on the right.
          */
         bubbles: z.boolean().default(true),
         /**
@@ -39,13 +33,7 @@ export class MatePlusBackgroundModule extends BackgroundModule {
         sprites: z.object({
             base: z.string(),
             frame: z.string(),
-            /**
-             * Scattered shapes, separated into the shapes anchored to the top and the ones anchored to the bottom.
-             */
-            shapes: z.object({
-                top: z.string(),
-                bottom: z.string(),
-            }),
+            shapes: z.string(),
             scribbles: z.string(),
             comments: z.string(),
             bubbles: z.string(),
@@ -63,47 +51,43 @@ export class MatePlusBackgroundModule extends BackgroundModule {
         const region = this.getRegion(element, layout);
         if (region.width <= 0 || region.height <= 0) return;
         const { sprites } = element;
-        const [base, frame, shapesTop, shapesBottom, scribbles, comments, bubbles, ticker] = await Promise.all(
-            [
-                sprites.base,
-                sprites.frame,
-                sprites.shapes.top,
-                sprites.shapes.bottom,
-                sprites.scribbles,
-                element.comments ? sprites.comments : undefined,
-                element.bubbles ? sprites.bubbles : undefined,
-                element.ticker ? sprites.ticker : undefined,
-            ].map((path) => (path === undefined ? undefined : this.loadSprite(theme, path))),
-        );
-        if (!base || !frame || !shapesTop || !shapesBottom || !scribbles) return;
+        const load = (path: string) => this.loadSprite(theme, path);
+        const [base, frame, shapes, scribbles] = await Promise.all([
+            load(sprites.base),
+            load(sprites.frame),
+            load(sprites.shapes),
+            load(sprites.scribbles),
+        ]);
+        const comments = element.comments ? await load(sprites.comments) : undefined;
+        const bubbles = element.bubbles ? await load(sprites.bubbles) : undefined;
+        const ticker = element.ticker ? await load(sprites.ticker) : undefined;
 
-        // Size of a CSS pixel of the website.
-        const unit = region.width / MatePlusBackgroundModule.VIEWPORT.width;
+        const unit = MatePlusBackgroundModule.PIXEL_RATIO;
 
-        await this.wrapRegion(ctx, region, () => {
-            this.drawSplit(ctx, base, this.getPlacement(base, region, element.fit), { row: MatePlusBackgroundModule.SPLIT_ROW, band: 60 });
+        this.wrapRegion(ctx, region, () => {
+            this.drawCovered(ctx, base, region);
             if (comments) {
                 const tile = { width: 500 * unit, height: 1088 * unit };
                 this.drawTiled(ctx, comments, { x: region.x + region.width * 0.2, y: region.y, width: tile.width, height: region.height }, tile);
             }
-            this.drawSplit(ctx, frame, this.getPlacement(frame, region, element.fit), { row: MatePlusBackgroundModule.SPLIT_ROW, band: 16 });
+            this.drawCovered(ctx, frame, region);
             if (ticker) {
-                const tile = { width: (ticker.width / ticker.height) * 10 * unit, height: 10 * unit };
-                this.drawTiled(ctx, ticker, { x: region.x, y: region.y + 2 * unit, width: region.width, height: tile.height }, tile);
-                this.drawTiled(ctx, ticker, { x: region.x, y: region.y + region.height - 12 * unit, width: region.width, height: tile.height }, tile);
+                const height = 10 * unit;
+                const scale = Math.max(region.width / ticker.width, height / ticker.height);
+                const tile = { width: ticker.width * scale, height: ticker.height * scale };
+                this.drawTiled(ctx, ticker, { x: region.x, y: region.y + 2 * unit, width: region.width, height }, tile);
+                this.drawTiled(ctx, ticker, { x: region.x, y: region.y + region.height - 2 * unit - height, width: region.width, height }, tile);
             }
             if (bubbles) {
-                const box = { width: region.width * 0.4, height: region.height * 0.5 };
                 this.drawContained(ctx, bubbles, {
-                    x: region.x + region.width * 0.65 - box.width / 2,
-                    y: region.y + region.height * 0.45 - box.height / 2,
-                    ...box,
+                    x: region.x + region.width * 0.45,
+                    y: region.y + region.height * 0.2,
+                    width: region.width * 0.4,
+                    height: region.height * 0.5,
                 });
             }
-            const shapes = this.getPlacement(shapesTop, region, element.fit);
-            this.drawAnchored(ctx, shapesTop, shapes, "top");
-            this.drawAnchored(ctx, shapesBottom, shapes, "bottom");
-            this.drawSplit(ctx, scribbles, this.getPlacement(scribbles, region, element.fit), { row: MatePlusBackgroundModule.SPLIT_ROW, band: 16 });
+            this.drawCovered(ctx, shapes, region);
+            this.drawCovered(ctx, scribbles, region);
         });
     }
 }

@@ -109,8 +109,8 @@ export class MagicalBackgroundModule extends BackgroundModule {
             }
 
             // Covers the region from the top, the overflow is cropped at the bottom.
-            const { x, scale, width, height } = this.getPlacement(castle, region, "cover");
-            ctx.drawImage(castle, x, region.y, width, height);
+            const { x, y, width, height, scale } = this.getCover(castle, region, { y: 0 });
+            ctx.drawImage(castle, x, y, width, height);
 
             // Glitter at the bottom of the water, kept below the horizon on short regions.
             const glitterTop = Math.max(bottom - MagicalBackgroundModule.GLITTER_HEIGHT, region.y + MagicalBackgroundModule.HORIZON_ROW * scale);

@@ -11,10 +11,7 @@
             "sprites": {
                 "base": "../assets/background/base.webp",
                 "frame": "../assets/background/frame.webp",
-                "shapes": {
-                    "top": "../assets/background/shapes/top.webp",
-                    "bottom": "../assets/background/shapes/bottom.webp"
-                },
+                "shapes": "../assets/background/shapes.webp",
                 "scribbles": "../assets/background/scribbles.webp",
                 "comments": "../assets/background/comments.webp",
                 "bubbles": "../assets/background/bubbles.webp",

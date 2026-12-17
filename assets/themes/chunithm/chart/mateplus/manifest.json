@@ -11,10 +11,7 @@
             "sprites": {
                 "base": "../../best/mateplus/assets/background/base.webp",
                 "frame": "../../best/mateplus/assets/background/frame.webp",
-                "shapes": {
-                    "top": "../../best/mateplus/assets/background/shapes/top.webp",
-                    "bottom": "../../best/mateplus/assets/background/shapes/bottom.webp"
-                },
+                "shapes": "../../best/mateplus/assets/background/shapes.webp",
                 "scribbles": "../../best/mateplus/assets/background/scribbles.webp",
                 "comments": "../../best/mateplus/assets/background/comments.webp",
                 "bubbles": "../../best/mateplus/assets/background/bubbles.webp",
