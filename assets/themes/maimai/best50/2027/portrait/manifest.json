@@ -1,0 +1,292 @@
+{
+    "displayName": "舞萌DX 2027, Portrait",
+    "name": "cn-2027-portrait",
+    "width": 1560,
+    "height": 2315,
+    "elements": [
+        {
+            "type": "background-circle",
+            "x": 0,
+            "y": 0,
+            "pixelRatio": 1,
+            "sprites": {
+                "pattern": "../../circle/assets/background/pattern.webp",
+                "corners": {
+                    "topLeft": "../../circle/assets/background/corners/topLeft.webp",
+                    "topRight": "../../circle/assets/background/corners/topRight.webp",
+                    "bottomLeft": "../../circle/assets/background/corners/bottomLeft.webp",
+                    "bottomRight": "../../circle/assets/background/corners/bottomRight.webp"
+                },
+                "tiles": {
+                    "green": "../../circle/assets/background/tiles/green.webp",
+                    "purpleLeft": "../../circle/assets/background/tiles/purpleLeft.webp",
+                    "purpleRight": "../../circle/assets/background/tiles/purpleRight.webp"
+                },
+                "stars": {
+                    "pink": "../../circle/assets/background/stars/pink.webp",
+                    "yellow": "../../circle/assets/background/stars/yellow.webp"
+                },
+                "circles": {
+                    "colorful": "../../circle/assets/background/circles/colorful.webp",
+                    "yellow": "../../circle/assets/background/circles/yellow.webp",
+                    "white": "../../circle/assets/background/circles/white.webp"
+                },
+                "floating": {
+                    "cube": "../../circle/assets/background/floating/cube.webp",
+                    "star": "../../circle/assets/background/floating/star.webp",
+                    "stars": "../../circle/assets/background/floating/stars.webp",
+                    "gloveBlue": "../../circle/assets/background/floating/gloveBlue.webp",
+                    "glovePink": "../../circle/assets/background/floating/glovePink.webp"
+                }
+            }
+        },
+        {
+            "type": "image",
+            "x": 980,
+            "y": 220,
+            "width": 600,
+            "path": "../../circle/assets/chara.webp"
+        },
+        {
+            "type": "image",
+            "x": 130,
+            "y": 2,
+            "width": 240,
+            "path": "../../circle/assets/laundry.webp"
+        },
+        {
+            "type": "image",
+            "x": -35,
+            "y": 38,
+            "width": 760,
+            "path": "../assets/logo.webp"
+        },
+        {
+            "type": "score-grid",
+            "x": 40,
+            "y": 440,
+            "horizontalSize": 5,
+            "verticalSize": 3,
+            "region": "new",
+            "index": 0,
+            "scoreBubble": {
+                "width": 280,
+                "height": 155,
+                "margin": 10,
+                "gap": 20,
+                "color": {
+                    "basic": "#70E262",
+                    "advanced": "#FFBB00",
+                    "expert": "#FF4A5A",
+                    "master": "#A04FDA",
+                    "remaster": "#DDBDF5",
+                    "utage": "#70E262"
+                }
+            },
+            "sprites": {
+                "achievement": {
+                    "d": "../../circle/assets/achievement/d.webp",
+                    "c": "../../circle/assets/achievement/c.webp",
+                    "b": "../../circle/assets/achievement/b.webp",
+                    "bb": "../../circle/assets/achievement/bb.webp",
+                    "bbb": "../../circle/assets/achievement/bbb.webp",
+                    "a": "../../circle/assets/achievement/a.webp",
+                    "aa": "../../circle/assets/achievement/aa.webp",
+                    "aaa": "../../circle/assets/achievement/aaa.webp",
+                    "s": "../../circle/assets/achievement/s.webp",
+                    "sp": "../../circle/assets/achievement/sp.webp",
+                    "ss": "../../circle/assets/achievement/ss.webp",
+                    "ssp": "../../circle/assets/achievement/ssp.webp",
+                    "sss": "../../circle/assets/achievement/sss.webp",
+                    "sssp": "../../circle/assets/achievement/sssp.webp"
+                },
+                "mode": {
+                    "standard": "../../versionless/mode/jp/standard.webp",
+                    "dx": "../../versionless/mode/jp/dx.webp"
+                },
+                "milestone": {
+                    "ap": "../../versionless/milestone/ap.webp",
+                    "app": "../../versionless/milestone/app.webp",
+                    "fc": "../../versionless/milestone/fc.webp",
+                    "fcp": "../../versionless/milestone/fcp.webp",
+                    "fdx": "../../versionless/milestone/fdx.webp",
+                    "fdxp": "../../versionless/milestone/fdxp.webp",
+                    "fs": "../../versionless/milestone/fs.webp",
+                    "fsp": "../../versionless/milestone/fsp.webp",
+                    "sync": "../../versionless/milestone/sync.webp",
+                    "none": "../../versionless/milestone/none.webp"
+                }
+            }
+        },
+        {
+            "type": "score-grid",
+            "x": 40,
+            "y": 1015,
+            "horizontalSize": 5,
+            "verticalSize": 7,
+            "region": "old",
+            "index": 0,
+            "scoreBubble": {
+                "width": 280,
+                "height": 155,
+                "margin": 10,
+                "gap": 20,
+                "color": {
+                    "basic": "#70E262",
+                    "advanced": "#FFBB00",
+                    "expert": "#FF4A5A",
+                    "master": "#A04FDA",
+                    "remaster": "#DDBDF5",
+                    "utage": "#70E262"
+                }
+            },
+            "sprites": {
+                "achievement": {
+                    "d": "../../circle/assets/achievement/d.webp",
+                    "c": "../../circle/assets/achievement/c.webp",
+                    "b": "../../circle/assets/achievement/b.webp",
+                    "bb": "../../circle/assets/achievement/bb.webp",
+                    "bbb": "../../circle/assets/achievement/bbb.webp",
+                    "a": "../../circle/assets/achievement/a.webp",
+                    "aa": "../../circle/assets/achievement/aa.webp",
+                    "aaa": "../../circle/assets/achievement/aaa.webp",
+                    "s": "../../circle/assets/achievement/s.webp",
+                    "sp": "../../circle/assets/achievement/sp.webp",
+                    "ss": "../../circle/assets/achievement/ss.webp",
+                    "ssp": "../../circle/assets/achievement/ssp.webp",
+                    "sss": "../../circle/assets/achievement/sss.webp",
+                    "sssp": "../../circle/assets/achievement/sssp.webp"
+                },
+                "mode": {
+                    "standard": "../../versionless/mode/jp/standard.webp",
+                    "dx": "../../versionless/mode/jp/dx.webp"
+                },
+                "milestone": {
+                    "ap": "../../versionless/milestone/ap.webp",
+                    "app": "../../versionless/milestone/app.webp",
+                    "fc": "../../versionless/milestone/fc.webp",
+                    "fcp": "../../versionless/milestone/fcp.webp",
+                    "fdx": "../../versionless/milestone/fdx.webp",
+                    "fdxp": "../../versionless/milestone/fdxp.webp",
+                    "fs": "../../versionless/milestone/fs.webp",
+                    "fsp": "../../versionless/milestone/fsp.webp",
+                    "sync": "../../versionless/milestone/sync.webp",
+                    "none": "../../versionless/milestone/none.webp"
+                }
+            }
+        },
+        {
+            "type": "profile",
+            "x": 580,
+            "y": 145,
+            "height": 150,
+            "sprites": {
+                "dxRating": {
+                    "white": "../../versionless/dxRating/jp/white.webp",
+                    "blue": "../../versionless/dxRating/jp/blue.webp",
+                    "green": "../../versionless/dxRating/jp/green.webp",
+                    "yellow": "../../versionless/dxRating/jp/yellow.webp",
+                    "red": "../../versionless/dxRating/jp/red.webp",
+                    "purple": "../../versionless/dxRating/jp/purple.webp",
+                    "bronze": "../../versionless/dxRating/jp/bronze.webp",
+                    "silver": "../../versionless/dxRating/jp/silver.webp",
+                    "gold": "../../versionless/dxRating/jp/gold.webp",
+                    "platinum": "../../versionless/dxRating/jp/platinum.webp",
+                    "rainbow": "../../versionless/dxRating/jp/rainbow.webp",
+                    "circleplus": {
+                        "gold": "../../versionless/dxRating/jp/circleplus/gold.webp",
+                        "platinum": "../../versionless/dxRating/jp/circleplus/platinum.webp",
+                        "rainbow": "../../versionless/dxRating/jp/circleplus/rainbow.webp",
+                        "kiwami": "../../versionless/dxRating/jp/circleplus/kiwami.webp"
+                    }
+                },
+                "dxRatingStar": {
+                    "1": "../../versionless/dxRating/star/01.webp",
+                    "2": "../../versionless/dxRating/star/02.webp",
+                    "3": "../../versionless/dxRating/star/03.webp",
+                    "4": "../../versionless/dxRating/star/04.webp"
+                },
+                "dxRatingNumberMap": "../../versionless/dxRating/numberMap.webp",
+                "profile": {
+                    "nameplate": "../../versionless/nameplate.webp",
+                    "icon": "../../versionless/icon.webp"
+                }
+            }
+        },
+        {
+            "type": "text",
+            "size": 32,
+            "x": 60,
+            "y": 2280,
+            "borderColor": "#ff1a82",
+            "align": "left",
+            "content": "Generated by saltbot |"
+        },
+        {
+            "type": "text",
+            "size": 28,
+            "x": 445,
+            "y": 2260,
+            "borderColor": "#ff1a82",
+            "align": "left",
+            "content": "maimaidx.cab/invite\nmaimaidx.cab/discord"
+        },
+        {
+            "type": "text",
+            "size": 24,
+            "x": 50,
+            "y": 390,
+            "borderColor": "#ff1a82",
+            "align": "left",
+            "content": "{newScoreRatingAvgString}\n{oldScoreRatingAvgString}"
+        },
+        {
+            "type": "text",
+            "size": 24,
+            "x": 370,
+            "y": 390,
+            "borderColor": "#ff1a82",
+            "align": "left",
+            "content": "{newScoreMilestone}\n{oldScoreMilestone}"
+        },
+        {
+            "type": "text",
+            "size": 30,
+            "x": 780,
+            "y": 370,
+            "borderColor": "#ff1a82",
+            "align": "center",
+            "content": "{level50Title}"
+        },
+        {
+            "type": "text",
+            "size": 18,
+            "x": 780,
+            "y": 400,
+            "borderColor": "#ff1a82",
+            "align": "center",
+            "content": "{level50Subtitle}"
+        },
+        {
+            "type": "hitokoto",
+            "size": 24,
+            "x": 1500,
+            "y": 2260,
+            "borderColor": "#ff1a82",
+            "align": "right",
+            "width": 580,
+            "linebreak": true,
+            "probability": 0.1,
+            "customLines": ["../../../../../hitokoto/general.json", "../../../../../hitokoto/support/maimaidx.json"]
+        },
+        {
+            "type": "text",
+            "size": 32,
+            "x": 1500,
+            "y": 125,
+            "borderColor": "#ff1a82",
+            "align": "right",
+            "content": "{dateTime}"
+        }
+    ]
+}
