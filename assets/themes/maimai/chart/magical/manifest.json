@@ -8,7 +8,6 @@
             "type": "background-magical",
             "x": 0,
             "y": 0,
-            "fit": "cover",
             "sprites": {
                 "clouds": [
                     "../../best50/magical/assets/background/clouds/1.webp",

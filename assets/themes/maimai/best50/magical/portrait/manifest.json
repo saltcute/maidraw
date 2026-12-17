@@ -8,7 +8,6 @@
             "type": "background-magical",
             "x": 0,
             "y": 0,
-            "fit": "cover",
             "sprites": {
                 "clouds": ["../assets/background/clouds/1.webp", "../assets/background/clouds/2.webp", "../assets/background/clouds/3.webp"],
                 "castle": "../assets/background/castle.webp",

@@ -1,10 +1,9 @@
 import { Theme } from "@common/painter/theme";
 import { MagicalBackgroundModule } from "@maimai/painter/modules/background/magical";
-import { envChoice } from "@utils/env";
 import { moduleTestWrapper } from "@utils/util";
 import { join } from "upath";
 
-// Resize with TEST_WIDTH and TEST_HEIGHT, a region taller than 16:9 extends the water.
+// Resize with TEST_WIDTH and TEST_HEIGHT.
 moduleTestWrapper(1560, 2400, true, async (canvas) => {
     const module = new MagicalBackgroundModule();
     const theme = new Theme(join(__dirname, "..", "..", "..", "..", "assets", "themes", "maimai", "best50", "magical", "landscape"), {});
@@ -15,7 +14,6 @@ moduleTestWrapper(1560, 2400, true, async (canvas) => {
         theme,
         MagicalBackgroundModule.SCHEMA.parse({
             type: "background-magical",
-            fit: envChoice("TEST_FIT", ["extend", "cover"], "extend"),
             sprites: {
                 clouds: [path("clouds/1"), path("clouds/2"), path("clouds/3")],
                 castle: path("castle"),

@@ -1,4 +1,4 @@
-import { BACKGROUND_FIT, BackgroundModule } from "@common/painter/modules/background";
+import { BackgroundModule } from "@common/painter/modules/background";
 import type { Bounds, DrawLayout } from "@common/painter/painter";
 import type { Theme } from "@common/painter/theme";
 import { wrapContext } from "@common/utils/ctxWrapper";
@@ -8,24 +8,16 @@ import z from "zod/v4";
 /**
  * Background of the official website of maimai DX MAGiCAL, recreated from its layers.
  *
- * Like on the website, the clouds and the glitter have a fixed size while everything else scales with the region.
- *
- * - `cover` lays the scene out like the website does for a viewport of the size of the region.
- * - `extend` keeps the scene at 16:9 at the top of a taller region, continues the water below it
- *   and keeps the foreground at the bottom.
+ * Laid out like the website does for a viewport of the size of the region: the castle and the water
+ * scale to cover the region from the top, the islands, staffs and notes are placed relative to its size,
+ * and the clouds and the glitter have a fixed size.
  */
 export class MagicalBackgroundModule extends BackgroundModule {
-    private static readonly SCENE_ASPECT_RATIO = 16 / 9;
     private static readonly SKY_COLOR = "#3aadee";
     /**
      * Row of the castle layer the water starts at.
      */
     private static readonly HORIZON_ROW = 425;
-    /**
-     * Amount of rows at the bottom of the castle layer to continue the water with.
-     * Stays below the glare of the sun, which would be noticeable when repeated.
-     */
-    private static readonly WATER_ROWS = 170;
     /**
      * Horizontal offsets of the cloud layers. The website scrolls them at different speeds, they overlap at the start.
      */
@@ -36,7 +28,6 @@ export class MagicalBackgroundModule extends BackgroundModule {
 
     public static readonly SCHEMA = BackgroundModule.ELEMENT.extend({
         type: z.literal("background-magical"),
-        fit: BACKGROUND_FIT.default("extend"),
         sprites: z.object({
             clouds: z.array(z.string()).max(3),
             castle: z.string(),
@@ -98,16 +89,12 @@ export class MagicalBackgroundModule extends BackgroundModule {
         const clouds = await Promise.all(sprites.clouds.map(load));
 
         const bottom = region.y + region.height;
-        const scene: Bounds = {
-            ...region,
-            height: element.fit === "cover" ? region.height : Math.min(region.height, region.width / MagicalBackgroundModule.SCENE_ASPECT_RATIO),
-        };
-        // Box relative to the size of the scene, positioned from its top left corner.
+        // Box relative to the size of the region, positioned from its top left corner.
         const box = (x: number, y: number, width: number, height: number): Bounds => ({
-            x: scene.x + scene.width * x,
-            y: scene.y + scene.height * y,
-            width: scene.width * width,
-            height: scene.height * height,
+            x: region.x + region.width * x,
+            y: region.y + region.height * y,
+            width: region.width * width,
+            height: region.height * height,
         });
 
         this.wrapRegion(ctx, region, () => {
@@ -121,28 +108,18 @@ export class MagicalBackgroundModule extends BackgroundModule {
                 this.drawTiled(ctx, cloud, area, { width: cloudSize, height: cloudSize });
             }
 
-            // Covers the scene from the top, the overflow is cropped at the bottom.
-            const { x, scale } = this.getPlacement(castle, scene, "cover");
-            const castleLayer = { x, y: scene.y, scale };
-            ctx.drawImage(castle, x, scene.y, castle.width * scale, castle.height * scale);
-            this.drawMirroredBelow(ctx, castle, castleLayer, MagicalBackgroundModule.WATER_ROWS, bottom);
+            // Covers the region from the top, the overflow is cropped at the bottom.
+            const { x, scale, width, height } = this.getPlacement(castle, region, "cover");
+            ctx.drawImage(castle, x, region.y, width, height);
 
-            // Glitter on the water, aligned to the bottom and repeated up to the water of the scene.
-            const glitterTop = Math.max(
-                scene.y + scene.height - MagicalBackgroundModule.GLITTER_HEIGHT,
-                scene.y + MagicalBackgroundModule.HORIZON_ROW * scale,
-            );
+            // Glitter at the bottom of the water, kept below the horizon on short regions.
+            const glitterTop = Math.max(bottom - MagicalBackgroundModule.GLITTER_HEIGHT, region.y + MagicalBackgroundModule.HORIZON_ROW * scale);
             const glitterSize = MagicalBackgroundModule.GLITTER_SIZE;
-            const glitterHeight = Math.ceil((bottom - glitterTop) / glitterSize) * glitterSize;
             this.wrapRegion(ctx, { x: region.x, y: glitterTop, width: region.width, height: bottom - glitterTop }, () => {
                 ctx.globalCompositeOperation = "screen";
                 ctx.globalAlpha = 0.7;
-                this.drawTiled(
-                    ctx,
-                    sea,
-                    { x: region.x, y: bottom - glitterHeight, width: region.width, height: glitterHeight },
-                    { width: glitterSize, height: glitterSize },
-                );
+                const area = { x: region.x, y: bottom - glitterSize, width: region.width, height: glitterSize };
+                this.drawTiled(ctx, sea, area, { width: glitterSize, height: glitterSize });
             });
 
             this.drawStaff(ctx, staffTop, box(0.03, -0.02, 0.14, 0.41));
