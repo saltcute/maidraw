@@ -215,13 +215,41 @@ export abstract class BackgroundModule extends PainterModule {
         );
     }
     /**
-     * Draw an image as large as it fits in a box while keeping its aspect ratio, centered in the box.
+     * Draw an image as large as it fits in a box while keeping its aspect ratio.
+     *
+     * @param align Position of the image in the box, from 0 (left or top) to 1 (right or bottom). Centered by default.
      */
-    protected drawContained(ctx: CanvasRenderingContext2D, image: Image, box: Bounds) {
+    protected drawContained(ctx: CanvasRenderingContext2D, image: Image | Canvas, box: Bounds, align: { x?: number; y?: number } = {}) {
         const scale = Math.min(box.width / image.width, box.height / image.height);
         const width = image.width * scale;
         const height = image.height * scale;
-        ctx.drawImage(image, box.x + (box.width - width) / 2, box.y + (box.height - height) / 2, width, height);
+        ctx.drawImage(image, box.x + (box.width - width) * (align.x ?? 0.5), box.y + (box.height - height) * (align.y ?? 0.5), width, height);
+    }
+    /**
+     * Continue a layer below its bottom edge, by repeating its lowest rows mirrored back and forth.
+     * Every repetition meets the previous one at the same row, so organic textures such as water continue without a seam.
+     *
+     * @param band Amount of rows to repeat, in the pixels of the layer.
+     * @param bottom Vertical position to continue the layer to.
+     */
+    protected drawMirroredBelow(
+        ctx: CanvasRenderingContext2D,
+        image: Image,
+        layer: { x: number; y: number; scale: number },
+        band: number,
+        bottom: number,
+    ) {
+        const width = image.width * layer.scale;
+        const start = Math.round(layer.y + image.height * layer.scale);
+        const height = Math.max(1, Math.round(band * layer.scale));
+        const strip = new Canvas(Math.max(1, Math.round(width)), height);
+        strip.getContext("2d").drawImage(image, 0, height - image.height * layer.scale, strip.width, image.height * layer.scale);
+        for (let y = start, mirrored = true; y < bottom; y += height, mirrored = !mirrored) {
+            wrapTranslate(ctx, layer.x, mirrored ? y + height : y, () => {
+                if (mirrored) ctx.scale(1, -1);
+                ctx.drawImage(strip, 0, 0, width, height);
+            });
+        }
     }
 
     /**

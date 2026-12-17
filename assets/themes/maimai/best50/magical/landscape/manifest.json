@@ -5,12 +5,29 @@
     "height": 1440,
     "elements": [
         {
-            "type": "image",
+            "type": "background-magical",
             "x": 0,
             "y": 0,
-            "width": 2560,
-            "height": 1440,
-            "path": "../assets/background/landscape.webp"
+            "fit": "cover",
+            "sprites": {
+                "clouds": ["../assets/background/clouds/1.webp", "../assets/background/clouds/2.webp", "../assets/background/clouds/3.webp"],
+                "castle": "../assets/background/castle.webp",
+                "sea": "../assets/background/sea.webp",
+                "islands": {
+                    "left": "../assets/background/islands/left.webp",
+                    "right": "../assets/background/islands/right.webp"
+                },
+                "staffs": {
+                    "left": "../assets/background/staffs/left.webp",
+                    "top": "../assets/background/staffs/top.webp",
+                    "right": "../assets/background/staffs/right.webp"
+                },
+                "notes": {
+                    "left": "../assets/background/notes/left.webp",
+                    "right": "../assets/background/notes/right.webp"
+                },
+                "front": "../assets/background/front.webp"
+            }
         },
         {
             "type": "image",

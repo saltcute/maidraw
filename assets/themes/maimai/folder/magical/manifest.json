@@ -8,14 +8,31 @@
     },
     "elements": [
         {
-            "type": "shape",
+            "type": "background-magical",
             "x": 0,
             "y": 0,
-            "fill": "#ffffff",
-            "shape": {
-                "kind": "rectangle",
-                "width": "canvas",
-                "height": "canvas"
+            "sprites": {
+                "clouds": [
+                    "../../best50/magical/assets/background/clouds/1.webp",
+                    "../../best50/magical/assets/background/clouds/2.webp",
+                    "../../best50/magical/assets/background/clouds/3.webp"
+                ],
+                "castle": "../../best50/magical/assets/background/castle.webp",
+                "sea": "../../best50/magical/assets/background/sea.webp",
+                "islands": {
+                    "left": "../../best50/magical/assets/background/islands/left.webp",
+                    "right": "../../best50/magical/assets/background/islands/right.webp"
+                },
+                "staffs": {
+                    "left": "../../best50/magical/assets/background/staffs/left.webp",
+                    "top": "../../best50/magical/assets/background/staffs/top.webp",
+                    "right": "../../best50/magical/assets/background/staffs/right.webp"
+                },
+                "notes": {
+                    "left": "../../best50/magical/assets/background/notes/left.webp",
+                    "right": "../../best50/magical/assets/background/notes/right.webp"
+                },
+                "front": "../../best50/magical/assets/background/front.webp"
             }
         },
         {

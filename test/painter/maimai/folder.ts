@@ -46,10 +46,13 @@ painterTestWrapper(async () => {
         }
     }
 
-    return await painter.draw({
-        username: envString("TEST_USERNAME", "♪Lxns♪"),
-        rating: envNumber("TEST_RATING", 11451),
-        folders,
-        scores,
-    });
+    return await painter.draw(
+        {
+            username: envString("TEST_USERNAME", "♪Lxns♪"),
+            rating: envNumber("TEST_RATING", 11451),
+            folders,
+            scores,
+        },
+        { theme: process.env.TEST_THEME },
+    );
 });

@@ -6,6 +6,7 @@ import { toFullWidth } from "@common/utils/halfFullWidthConvert";
 import type { ModuleObjectFromClassArray } from "@common/utils/misc";
 import { truncate } from "@common/utils/number";
 import type { Score } from "@maimai/lib/types";
+import { MagicalBackgroundModule } from "@maimai/painter/modules/background/magical";
 import { ProfileModule } from "@maimai/painter/modules/profile";
 import type { Chart, Database } from "gcm-database/maimai";
 import upath from "upath";
@@ -14,7 +15,7 @@ import { Best50Painter } from "./best50";
 import { ScoreGridModule } from "./modules/scoreGrid";
 import { MaimaiPainter } from "./painter";
 
-const LOADED_SCHEMAS = [ScoreGridModule, ProfileModule, ImageModule, TextModule, HitokotoModule] as const;
+const LOADED_SCHEMAS = [MagicalBackgroundModule, ScoreGridModule, ProfileModule, ImageModule, TextModule, HitokotoModule] as const;
 
 export class Level50Painter extends MaimaiPainter<typeof Best50Painter.THEME> {
     private static readonly DEFAULT_THEME = "jp-magical-landscape";

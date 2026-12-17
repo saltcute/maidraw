@@ -8,6 +8,7 @@ import { toFullWidth } from "@common/utils/halfFullWidthConvert";
 import { type ModuleObjectFromClassArray, mapWithConcurrency, type SchemaOfModuleTuple } from "@common/utils/misc";
 import { truncate } from "@common/utils/number";
 import type { Folder, FolderScores, Score } from "@maimai/lib/types";
+import { MagicalBackgroundModule } from "@maimai/painter/modules/background/magical";
 import { FolderModule } from "@maimai/painter/modules/folder";
 import { ProfileModule } from "@maimai/painter/modules/profile";
 import type { Chart, Database, Difficulty } from "gcm-database/maimai";
@@ -16,7 +17,7 @@ import { z } from "zod/v4";
 import type { MaimaiScoreAdapter } from "../lib/adapter";
 import { MaimaiPainter } from "./painter";
 
-const LOADED_SCHEMAS = [FolderModule, ProfileModule, ShapeModule, ImageModule, TextModule, HitokotoModule] as const;
+const LOADED_SCHEMAS = [MagicalBackgroundModule, FolderModule, ProfileModule, ShapeModule, ImageModule, TextModule, HitokotoModule] as const;
 
 export class FolderPainter extends MaimaiPainter<typeof FolderPainter.THEME> {
     public static readonly THEME = ThemeManager.BASE_THEME.extend({
