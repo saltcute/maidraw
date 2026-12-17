@@ -2,13 +2,9 @@ import { wrapContext } from "@common/utils/ctxWrapper";
 import { color } from "@common/utils/zod";
 import type { CanvasRenderingContext2D } from "canvas";
 import z from "zod/v4";
+import { EXTENT, resolveExtent } from "../extent";
 import { type Bounds, type DrawLayout, PainterModule } from "../painter";
 import { type Theme, ThemeManager } from "../theme";
-
-/**
- * A fixed length, or `canvas` to extend from the position of the element to the edge of the canvas.
- */
-const EXTENT = z.union([z.number().min(0), z.literal("canvas")]);
 
 const POINT = z.object({
     x: z.number(),
@@ -67,11 +63,6 @@ export class ShapeModule extends PainterModule {
             }),
         ]),
     });
-    private resolveExtent(extent: z.infer<typeof EXTENT>, position: number, offset?: number, canvas?: number) {
-        if (extent !== "canvas") return extent;
-        if (offset === undefined || canvas === undefined) return 0;
-        return Math.max(0, canvas - (offset + position));
-    }
     private getShapeBounds(element: z.infer<typeof ShapeModule.SCHEMA>, layout?: DrawLayout): Bounds {
         const shape = element.shape;
         switch (shape.kind) {
@@ -79,8 +70,8 @@ export class ShapeModule extends PainterModule {
                 return {
                     x: element.x,
                     y: element.y,
-                    width: this.resolveExtent(shape.width, element.x, layout?.offset.x, layout?.canvas.width),
-                    height: this.resolveExtent(shape.height, element.y, layout?.offset.y, layout?.canvas.height),
+                    width: resolveExtent(shape.width, element.x, layout?.offset.x, layout?.canvas.width),
+                    height: resolveExtent(shape.height, element.y, layout?.offset.y, layout?.canvas.height),
                 };
             case "circle":
                 return { x: element.x - shape.radius, y: element.y - shape.radius, width: shape.radius * 2, height: shape.radius * 2 };

@@ -10,18 +10,21 @@ painterTestWrapper(async () => {
 
     const painter = new ChartPainter(database);
 
-    return await painter.draw({
-        username: envString("TEST_USERNAME", "♪Lxns♪"),
-        rating: envNumber("TEST_RATING", 17.67),
-        chartIdentifier: envString("TEST_CHART_IDENTIFIER", "2718"),
-        type: envChoice("TEST_TYPE", ["new", "recents"], "new"),
-        scores: {
-            [Difficulty.BASIC]: null,
-            [Difficulty.ADVANCED]: getDummyScore(),
-            [Difficulty.EXPERT]: null,
-            [Difficulty.MASTER]: null,
-            [Difficulty.ULTIMA]: null,
-            [Difficulty.WORLDS_END]: null,
+    return await painter.draw(
+        {
+            username: envString("TEST_USERNAME", "♪Lxns♪"),
+            rating: envNumber("TEST_RATING", 17.67),
+            chartIdentifier: envString("TEST_CHART_IDENTIFIER", "2718"),
+            type: envChoice("TEST_TYPE", ["new", "recents"], "new"),
+            scores: {
+                [Difficulty.BASIC]: null,
+                [Difficulty.ADVANCED]: getDummyScore(),
+                [Difficulty.EXPERT]: null,
+                [Difficulty.MASTER]: null,
+                [Difficulty.ULTIMA]: null,
+                [Difficulty.WORLDS_END]: null,
+            },
         },
-    });
+        { theme: process.env.TEST_THEME },
+    );
 });

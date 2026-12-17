@@ -17,6 +17,7 @@ painterTestWrapper(async () => {
             oldScores: [...Array(envNumber("TEST_OLD_SCORES_COUNT", 30, true)).keys()].map(() => getDummyScore()),
         },
         {
+            theme: process.env.TEST_THEME,
             version: envChoice("TEST_VERSION", ["chunithm", "crystal", "new", "verse"], "verse"),
         },
     );

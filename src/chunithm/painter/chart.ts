@@ -13,11 +13,12 @@ import upath from "upath";
 import { z } from "zod/v4";
 import { ProfileModule } from "../../chunithm/painter/modules/profile";
 import type { ChunithmScoreAdapter } from "../lib/adapter";
+import { MatePlusBackgroundModule } from "./modules/background/mateplus";
 import { ChartGridModule } from "./modules/chartGrid";
 import { DetailInfoModule } from "./modules/detailInfo";
 import { ChunithmPainter } from "./painter";
 
-const LOADED_SCHEMAS = [DetailInfoModule, ChartGridModule, ProfileModule, ImageModule, TextModule, HitokotoModule] as const;
+const LOADED_SCHEMAS = [MatePlusBackgroundModule, DetailInfoModule, ChartGridModule, ProfileModule, ImageModule, TextModule, HitokotoModule] as const;
 
 export class ChartPainter extends ChunithmPainter<typeof ChartPainter.THEME> {
     public static readonly THEME = ThemeManager.BASE_THEME.extend({

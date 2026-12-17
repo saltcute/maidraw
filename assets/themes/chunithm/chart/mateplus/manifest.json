@@ -5,12 +5,21 @@
     "height": 1440,
     "elements": [
         {
-            "type": "image",
-            "x": 1280,
-            "y": 720,
-            "height": 1440,
-            "align": "cm",
-            "path": "../../best/mate/assets/background/new.webp"
+            "type": "background-mateplus",
+            "x": 0,
+            "y": 0,
+            "sprites": {
+                "base": "../../best/mateplus/assets/background/base.webp",
+                "frame": "../../best/mateplus/assets/background/frame.webp",
+                "shapes": {
+                    "top": "../../best/mateplus/assets/background/shapes/top.webp",
+                    "bottom": "../../best/mateplus/assets/background/shapes/bottom.webp"
+                },
+                "scribbles": "../../best/mateplus/assets/background/scribbles.webp",
+                "comments": "../../best/mateplus/assets/background/comments.webp",
+                "bubbles": "../../best/mateplus/assets/background/bubbles.webp",
+                "ticker": "../../best/mateplus/assets/background/ticker.webp"
+            }
         },
         {
             "type": "image",

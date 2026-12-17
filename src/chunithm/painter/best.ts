@@ -12,10 +12,11 @@ import type { Chart, Database } from "gcm-database/chunithm";
 import upath from "upath";
 import { z } from "zod/v4";
 import type { ChunithmScoreAdapter } from "../lib/adapter";
+import { MatePlusBackgroundModule } from "./modules/background/mateplus";
 import { ScoreGridModule } from "./modules/scoreGrid";
 import { ChunithmPainter } from "./painter";
 
-const LOADED_SCHEMAS = [ScoreGridModule, ProfileModule, ImageModule, TextModule, HitokotoModule] as const;
+const LOADED_SCHEMAS = [MatePlusBackgroundModule, ScoreGridModule, ProfileModule, ImageModule, TextModule, HitokotoModule] as const;
 
 export class BestPainter extends ChunithmPainter<typeof BestPainter.THEME> {
     public static readonly THEME = ThemeManager.BASE_THEME.extend({
