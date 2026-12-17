@@ -101,8 +101,8 @@
                     "sssp": "../../circle/assets/achievement/sssp.webp"
                 },
                 "mode": {
-                    "standard": "../../versionless/mode/jp/standard.webp",
-                    "dx": "../../versionless/mode/jp/dx.webp"
+                    "standard": "../../versionless/mode/cn/standard.webp",
+                    "dx": "../../versionless/mode/cn/dx.webp"
                 },
                 "milestone": {
                     "ap": "../../versionless/milestone/ap.webp",
@@ -158,8 +158,8 @@
                     "sssp": "../../circle/assets/achievement/sssp.webp"
                 },
                 "mode": {
-                    "standard": "../../versionless/mode/jp/standard.webp",
-                    "dx": "../../versionless/mode/jp/dx.webp"
+                    "standard": "../../versionless/mode/cn/standard.webp",
+                    "dx": "../../versionless/mode/cn/dx.webp"
                 },
                 "milestone": {
                     "ap": "../../versionless/milestone/ap.webp",
@@ -182,17 +182,17 @@
             "height": 150,
             "sprites": {
                 "dxRating": {
-                    "white": "../../versionless/dxRating/jp/white.webp",
-                    "blue": "../../versionless/dxRating/jp/blue.webp",
-                    "green": "../../versionless/dxRating/jp/green.webp",
-                    "yellow": "../../versionless/dxRating/jp/yellow.webp",
-                    "red": "../../versionless/dxRating/jp/red.webp",
-                    "purple": "../../versionless/dxRating/jp/purple.webp",
-                    "bronze": "../../versionless/dxRating/jp/bronze.webp",
-                    "silver": "../../versionless/dxRating/jp/silver.webp",
-                    "gold": "../../versionless/dxRating/jp/gold.webp",
-                    "platinum": "../../versionless/dxRating/jp/platinum.webp",
-                    "rainbow": "../../versionless/dxRating/jp/rainbow.webp",
+                    "white": "../../versionless/dxRating/cn/white.webp",
+                    "blue": "../../versionless/dxRating/cn/blue.webp",
+                    "green": "../../versionless/dxRating/cn/green.webp",
+                    "yellow": "../../versionless/dxRating/cn/yellow.webp",
+                    "red": "../../versionless/dxRating/cn/red.webp",
+                    "purple": "../../versionless/dxRating/cn/purple.webp",
+                    "bronze": "../../versionless/dxRating/cn/bronze.webp",
+                    "silver": "../../versionless/dxRating/cn/silver.webp",
+                    "gold": "../../versionless/dxRating/cn/gold.webp",
+                    "platinum": "../../versionless/dxRating/cn/platinum.webp",
+                    "rainbow": "../../versionless/dxRating/cn/rainbow.webp",
                     "circleplus": {
                         "gold": "../../versionless/dxRating/jp/circleplus/gold.webp",
                         "platinum": "../../versionless/dxRating/jp/circleplus/platinum.webp",
