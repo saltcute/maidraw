@@ -10,6 +10,12 @@ moduleTestWrapper(2080 + 100, 855 + 100, false, async (canvas) => {
 
     Painter.registerFonts(envString("TEST_ASSETS_PATH", "assets"));
 
+    const scores = Array.from({ length: envNumber("TEST_SCORES_COUNT", 33, true) }, (_, index) => {
+        const score = getDummyScore();
+        if (index < 3) score.optionalData = { scale: index / 2 };
+        return score;
+    });
+
     await module.draw(
         canvas.getContext("2d"),
         best50Theme,
@@ -71,7 +77,7 @@ moduleTestWrapper(2080 + 100, 855 + 100, false, async (canvas) => {
                 },
             },
         },
-        { scores: { new: [], old: Array.from({ length: envNumber("TEST_SCORES_COUNT", 33, true) }, () => getDummyScore()) } },
+        { scores: { new: [], old: scores } },
     );
     return canvas;
 });

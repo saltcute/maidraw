@@ -164,7 +164,7 @@ export class ScoreGridModule extends PainterModule {
                 this.getStatusColor(score.optionalData?.scale).hexa(),
                 () => {},
                 element.scoreBubble.width - cardRoundCornerRadius,
-                cardRoundCornerRadius,
+                -cardRoundCornerRadius,
                 cardRoundCornerRadius * 2,
                 cardRoundCornerRadius * 2,
                 cardRoundCornerRadius / 4,
