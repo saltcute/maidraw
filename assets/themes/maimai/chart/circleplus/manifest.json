@@ -5,13 +5,42 @@
     "height": 1440,
     "elements": [
         {
-            "type": "image",
-            "x": 1280,
-            "y": 720,
-            "width": 2560,
-            "height": 1440,
-            "align": "mm",
-            "path": "../../best50/circleplus/assets/background/landscape.webp"
+            "type": "background-circleplus",
+            "x": 0,
+            "y": 0,
+            "pixelRatio": 2,
+            "sprites": {
+                "pattern": "../../best50/circle/assets/background/pattern.webp",
+                "corners": {
+                    "topLeft": "../../best50/circleplus/assets/background/corners/topLeft.webp",
+                    "topRight": "../../best50/circleplus/assets/background/corners/topRight.webp",
+                    "bottomLeft": "../../best50/circleplus/assets/background/corners/bottomLeft.webp",
+                    "bottomRight": "../../best50/circleplus/assets/background/corners/bottomRight.webp"
+                },
+                "tiles": {
+                    "green": "../../best50/circle/assets/background/tiles/green.webp",
+                    "purpleLeft": "../../best50/circleplus/assets/background/tiles/purpleLeft.webp",
+                    "purpleRight": "../../best50/circleplus/assets/background/tiles/purpleRight.webp"
+                },
+                "stars": {
+                    "pink": "../../best50/circleplus/assets/background/stars/pink.webp",
+                    "yellow": "../../best50/circle/assets/background/stars/yellow.webp"
+                },
+                "circles": {
+                    "colorful": "../../best50/circle/assets/background/circles/colorful.webp",
+                    "yellow": "../../best50/circleplus/assets/background/circles/yellow.webp",
+                    "white": "../../best50/circle/assets/background/circles/white.webp"
+                },
+                "floating": {
+                    "cube": "../../best50/circle/assets/background/floating/cube.webp",
+                    "star": "../../best50/circle/assets/background/floating/star.webp",
+                    "stars": "../../best50/circleplus/assets/background/floating/stars.webp",
+                    "gloveBlue": "../../best50/circleplus/assets/background/floating/gloveBlue.webp",
+                    "glovePink": "../../best50/circleplus/assets/background/floating/glovePink.webp",
+                    "ringPink": "../../best50/circleplus/assets/background/floating/ringPink.webp",
+                    "ringOrange": "../../best50/circleplus/assets/background/floating/ringOrange.webp"
+                }
+            }
         },
         {
             "type": "image",

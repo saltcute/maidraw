@@ -5,12 +5,39 @@
     "height": 2315,
     "elements": [
         {
-            "type": "image",
-            "x": -763,
+            "type": "background-prism",
+            "x": 0,
             "y": 0,
-            "width": 3086,
-            "height": 2315,
-            "path": "../assets/background.webp"
+            "pixelRatio": 1.5,
+            "sprites": {
+                "pattern": "../assets/background/pattern.webp",
+                "aurora": "../assets/background/aurora.webp",
+                "clouds": {
+                    "frontLeft": "../assets/background/clouds/frontLeft.webp",
+                    "frontCenter": "../assets/background/clouds/frontCenter.webp",
+                    "frontRight": "../assets/background/clouds/frontRight.webp",
+                    "backLeft": "../assets/background/clouds/backLeft.webp",
+                    "backCenter": "../assets/background/clouds/backCenter.webp",
+                    "backRight": "../assets/background/clouds/backRight.webp"
+                },
+                "moon": "../assets/background/moon.webp",
+                "shines": {
+                    "layer": "../assets/background/shines/layer.webp",
+                    "diamondWhite": "../assets/background/shines/diamondWhite.webp",
+                    "diamondPink": "../assets/background/shines/diamondPink.webp",
+                    "diamondYellow": "../assets/background/shines/diamondYellow.webp",
+                    "starWhite": "../assets/background/shines/starWhite.webp",
+                    "starYellow": "../assets/background/shines/starYellow.webp"
+                },
+                "shootingStar": {
+                    "head": "../assets/background/shootingStar/head.webp",
+                    "tail": "../assets/background/shootingStar/tail.webp"
+                },
+                "rainbow": {
+                    "arch": "../assets/background/rainbow/arch.webp",
+                    "bottom": "../assets/background/rainbow/bottom.webp"
+                }
+            }
         },
         {
             "type": "image",

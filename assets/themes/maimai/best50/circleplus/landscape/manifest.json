@@ -5,13 +5,42 @@
     "height": 1440,
     "elements": [
         {
-            "type": "image",
-            "x": 1280,
-            "y": 720,
-            "align": "cm",
-            "width": 2560,
-            "height": 1440,
-            "path": "../assets/background/landscape.webp"
+            "type": "background-circleplus",
+            "x": 0,
+            "y": 0,
+            "pixelRatio": 2,
+            "sprites": {
+                "pattern": "../../circle/assets/background/pattern.webp",
+                "corners": {
+                    "topLeft": "../assets/background/corners/topLeft.webp",
+                    "topRight": "../assets/background/corners/topRight.webp",
+                    "bottomLeft": "../assets/background/corners/bottomLeft.webp",
+                    "bottomRight": "../assets/background/corners/bottomRight.webp"
+                },
+                "tiles": {
+                    "green": "../../circle/assets/background/tiles/green.webp",
+                    "purpleLeft": "../assets/background/tiles/purpleLeft.webp",
+                    "purpleRight": "../assets/background/tiles/purpleRight.webp"
+                },
+                "stars": {
+                    "pink": "../assets/background/stars/pink.webp",
+                    "yellow": "../../circle/assets/background/stars/yellow.webp"
+                },
+                "circles": {
+                    "colorful": "../../circle/assets/background/circles/colorful.webp",
+                    "yellow": "../assets/background/circles/yellow.webp",
+                    "white": "../../circle/assets/background/circles/white.webp"
+                },
+                "floating": {
+                    "cube": "../../circle/assets/background/floating/cube.webp",
+                    "star": "../../circle/assets/background/floating/star.webp",
+                    "stars": "../assets/background/floating/stars.webp",
+                    "gloveBlue": "../assets/background/floating/gloveBlue.webp",
+                    "glovePink": "../assets/background/floating/glovePink.webp",
+                    "ringPink": "../assets/background/floating/ringPink.webp",
+                    "ringOrange": "../assets/background/floating/ringOrange.webp"
+                }
+            }
         },
         {
             "type": "image",

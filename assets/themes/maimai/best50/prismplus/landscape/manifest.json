@@ -5,12 +5,49 @@
     "height": 1440,
     "elements": [
         {
-            "type": "image",
+            "type": "background-prismplus",
             "x": 0,
-            "y": -480,
-            "width": 2560,
-            "height": 1920,
-            "path": "../assets/background.webp"
+            "y": 0,
+            "pixelRatio": 1.2,
+            "sprites": {
+                "pattern": "../../prism/assets/background/pattern.webp",
+                "aurora": "../assets/background/aurora.webp",
+                "clouds": {
+                    "frontLeft": "../assets/background/clouds/frontLeft.webp",
+                    "frontCenter": "../assets/background/clouds/frontCenter.webp",
+                    "frontRight": "../assets/background/clouds/frontRight.webp",
+                    "backLeft": "../assets/background/clouds/backLeft.webp",
+                    "backCenter": "../assets/background/clouds/backCenter.webp",
+                    "backRight": "../assets/background/clouds/backRight.webp"
+                },
+                "moon": "../assets/background/moon.webp",
+                "shines": {
+                    "layer": "../assets/background/shines/layer.webp",
+                    "diamondWhite": "../../prism/assets/background/shines/diamondWhite.webp",
+                    "diamondPink": "../../prism/assets/background/shines/diamondPink.webp",
+                    "diamondYellow": "../../prism/assets/background/shines/diamondYellow.webp",
+                    "starWhite": "../../prism/assets/background/shines/starWhite.webp",
+                    "starYellow": "../../prism/assets/background/shines/starYellow.webp"
+                },
+                "shootingStars": {
+                    "white": {
+                        "head": "../../prism/assets/background/shootingStar/head.webp",
+                        "tail": "../../prism/assets/background/shootingStar/tail.webp"
+                    },
+                    "pink": {
+                        "head": "../assets/background/shootingStar/headPink.webp",
+                        "tail": "../assets/background/shootingStar/tailPink.webp"
+                    },
+                    "green": {
+                        "head": "../assets/background/shootingStar/headGreen.webp",
+                        "tail": "../assets/background/shootingStar/tailGreen.webp"
+                    }
+                },
+                "rainbow": {
+                    "arch": "../../prism/assets/background/rainbow/arch.webp",
+                    "bottom": "../assets/background/rainbow/bottom.webp"
+                }
+            }
         },
         {
             "type": "image",

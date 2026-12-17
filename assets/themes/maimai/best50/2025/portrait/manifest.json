@@ -5,12 +5,39 @@
     "height": 2315,
     "elements": [
         {
-            "type": "image",
-            "x": -763,
+            "type": "background-prism",
+            "x": 0,
             "y": 0,
-            "width": 3086,
-            "height": 2315,
-            "path": "../../prism/assets/background.webp"
+            "pixelRatio": 1.5,
+            "sprites": {
+                "pattern": "../../prism/assets/background/pattern.webp",
+                "aurora": "../../prism/assets/background/aurora.webp",
+                "clouds": {
+                    "frontLeft": "../../prism/assets/background/clouds/frontLeft.webp",
+                    "frontCenter": "../../prism/assets/background/clouds/frontCenter.webp",
+                    "frontRight": "../../prism/assets/background/clouds/frontRight.webp",
+                    "backLeft": "../../prism/assets/background/clouds/backLeft.webp",
+                    "backCenter": "../../prism/assets/background/clouds/backCenter.webp",
+                    "backRight": "../../prism/assets/background/clouds/backRight.webp"
+                },
+                "moon": "../../prism/assets/background/moon.webp",
+                "shines": {
+                    "layer": "../../prism/assets/background/shines/layer.webp",
+                    "diamondWhite": "../../prism/assets/background/shines/diamondWhite.webp",
+                    "diamondPink": "../../prism/assets/background/shines/diamondPink.webp",
+                    "diamondYellow": "../../prism/assets/background/shines/diamondYellow.webp",
+                    "starWhite": "../../prism/assets/background/shines/starWhite.webp",
+                    "starYellow": "../../prism/assets/background/shines/starYellow.webp"
+                },
+                "shootingStar": {
+                    "head": "../../prism/assets/background/shootingStar/head.webp",
+                    "tail": "../../prism/assets/background/shootingStar/tail.webp"
+                },
+                "rainbow": {
+                    "arch": "../../prism/assets/background/rainbow/arch.webp",
+                    "bottom": "../../prism/assets/background/rainbow/bottom.webp"
+                }
+            }
         },
         {
             "type": "image",

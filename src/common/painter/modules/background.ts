@@ -7,6 +7,22 @@ import { type Bounds, type DrawLayout, PainterModule } from "../painter";
 import { type Theme, ThemeManager } from "../theme";
 
 /**
+ * Position and size of a box in CSS pixels, with the meaning of the CSS properties of the same name.
+ */
+export interface Placement {
+    width: number;
+    height: number;
+    left?: number;
+    right?: number;
+    top?: number;
+    bottom?: number;
+    /**
+     * Offset relative to the size of the box, like `translate` with percentages.
+     */
+    translate?: { x?: number; y?: number };
+}
+
+/**
  * Base of the modules that recreate the background of a version from its layers.
  *
  * The background fills the region from the position of the element, by default up to the edges of the canvas,
@@ -92,6 +108,59 @@ export abstract class BackgroundModule extends PainterModule {
         const width = image.width * scale;
         const height = image.height * scale;
         ctx.drawImage(image, box.x + (box.width - width) * (align.x ?? 0.5), box.y + (box.height - height) * (align.y ?? 0.5), width, height);
+    }
+
+    /**
+     * Bounds of a box placed in a region like CSS does for an absolutely positioned element.
+     * The box is centered along an axis without an offset.
+     *
+     * @param pixelRatio Size of a CSS pixel on the canvas.
+     */
+    protected place(region: Bounds, placement: Placement, pixelRatio: number): Bounds {
+        const width = placement.width * pixelRatio;
+        const height = placement.height * pixelRatio;
+        const offset = (extent: number, size: number, start?: number, end?: number) => {
+            if (start !== undefined) return start * pixelRatio;
+            if (end !== undefined) return extent - end * pixelRatio - size;
+            return (extent - size) / 2;
+        };
+        return {
+            x: region.x + offset(region.width, width, placement.left, placement.right) + width * (placement.translate?.x ?? 0),
+            y: region.y + offset(region.height, height, placement.top, placement.bottom) + height * (placement.translate?.y ?? 0),
+            width,
+            height,
+        };
+    }
+    /**
+     * Load sprites, and return a function that draws them in order, each contained in the top left corner of its box like a background image in CSS.
+     */
+    protected async loadPlaced(theme: Theme<unknown>, region: Bounds, pixelRatio: number, sprites: readonly (readonly [string, Placement])[]) {
+        const images = await Promise.all(sprites.map(([path]) => this.loadSprite(theme, path)));
+        return (ctx: CanvasRenderingContext2D) => {
+            for (const [index, [, placement]] of sprites.entries()) {
+                this.drawContained(ctx, images[index], this.place(region, placement, pixelRatio), { x: 0, y: 0 });
+            }
+        };
+    }
+    /**
+     * Fill a region with a vertical gradient, with the stops going from the bottom to the top like `linear-gradient(0deg, ...)`.
+     */
+    protected fillLinearGradient(ctx: CanvasRenderingContext2D, region: Bounds, stops: readonly (readonly [number, string])[]) {
+        const gradient = ctx.createLinearGradient(0, region.y + region.height, 0, region.y);
+        for (const [offset, color] of stops) gradient.addColorStop(offset, color);
+        ctx.fillStyle = gradient;
+        ctx.fillRect(region.x, region.y, region.width, region.height);
+    }
+    /**
+     * Fill a region with a centered circular gradient that ends at the corners like `radial-gradient(circle, ...)`.
+     */
+    protected fillRadialGradient(ctx: CanvasRenderingContext2D, region: Bounds, stops: readonly (readonly [number, string])[]) {
+        const x = region.x + region.width / 2;
+        const y = region.y + region.height / 2;
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, Math.hypot(region.width, region.height) / 2);
+        for (const [offset, color] of stops) gradient.addColorStop(offset, color);
+        ctx.fillStyle = gradient;
+        ctx.fillRect(region.x, region.y, region.width, region.height);
     }
 
     /**

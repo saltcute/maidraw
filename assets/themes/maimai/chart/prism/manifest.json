@@ -5,12 +5,39 @@
     "height": 1440,
     "elements": [
         {
-            "type": "image",
-            "x": 1280,
-            "y": 720,
-            "align": "cm",
-            "width": 2560,
-            "path": "../../best50/prism/assets/background.webp"
+            "type": "background-prism",
+            "x": 0,
+            "y": 0,
+            "pixelRatio": 1.25,
+            "sprites": {
+                "pattern": "../../best50/prism/assets/background/pattern.webp",
+                "aurora": "../../best50/prism/assets/background/aurora.webp",
+                "clouds": {
+                    "frontLeft": "../../best50/prism/assets/background/clouds/frontLeft.webp",
+                    "frontCenter": "../../best50/prism/assets/background/clouds/frontCenter.webp",
+                    "frontRight": "../../best50/prism/assets/background/clouds/frontRight.webp",
+                    "backLeft": "../../best50/prism/assets/background/clouds/backLeft.webp",
+                    "backCenter": "../../best50/prism/assets/background/clouds/backCenter.webp",
+                    "backRight": "../../best50/prism/assets/background/clouds/backRight.webp"
+                },
+                "moon": "../../best50/prism/assets/background/moon.webp",
+                "shines": {
+                    "layer": "../../best50/prism/assets/background/shines/layer.webp",
+                    "diamondWhite": "../../best50/prism/assets/background/shines/diamondWhite.webp",
+                    "diamondPink": "../../best50/prism/assets/background/shines/diamondPink.webp",
+                    "diamondYellow": "../../best50/prism/assets/background/shines/diamondYellow.webp",
+                    "starWhite": "../../best50/prism/assets/background/shines/starWhite.webp",
+                    "starYellow": "../../best50/prism/assets/background/shines/starYellow.webp"
+                },
+                "shootingStar": {
+                    "head": "../../best50/prism/assets/background/shootingStar/head.webp",
+                    "tail": "../../best50/prism/assets/background/shootingStar/tail.webp"
+                },
+                "rainbow": {
+                    "arch": "../../best50/prism/assets/background/rainbow/arch.webp",
+                    "bottom": "../../best50/prism/assets/background/rainbow/bottom.webp"
+                }
+            }
         },
         {
             "type": "image",

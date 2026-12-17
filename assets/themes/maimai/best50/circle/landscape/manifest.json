@@ -5,12 +5,40 @@
     "height": 1440,
     "elements": [
         {
-            "type": "image",
+            "type": "background-circle",
             "x": 0,
             "y": 0,
-            "width": 2560,
-            "height": 1440,
-            "path": "../assets/background/landscape.webp"
+            "pixelRatio": 1.3333,
+            "sprites": {
+                "pattern": "../assets/background/pattern.webp",
+                "corners": {
+                    "topLeft": "../assets/background/corners/topLeft.webp",
+                    "topRight": "../assets/background/corners/topRight.webp",
+                    "bottomLeft": "../assets/background/corners/bottomLeft.webp",
+                    "bottomRight": "../assets/background/corners/bottomRight.webp"
+                },
+                "tiles": {
+                    "green": "../assets/background/tiles/green.webp",
+                    "purpleLeft": "../assets/background/tiles/purpleLeft.webp",
+                    "purpleRight": "../assets/background/tiles/purpleRight.webp"
+                },
+                "stars": {
+                    "pink": "../assets/background/stars/pink.webp",
+                    "yellow": "../assets/background/stars/yellow.webp"
+                },
+                "circles": {
+                    "colorful": "../assets/background/circles/colorful.webp",
+                    "yellow": "../assets/background/circles/yellow.webp",
+                    "white": "../assets/background/circles/white.webp"
+                },
+                "floating": {
+                    "cube": "../assets/background/floating/cube.webp",
+                    "star": "../assets/background/floating/star.webp",
+                    "stars": "../assets/background/floating/stars.webp",
+                    "gloveBlue": "../assets/background/floating/gloveBlue.webp",
+                    "glovePink": "../assets/background/floating/glovePink.webp"
+                }
+            }
         },
         {
             "type": "image",

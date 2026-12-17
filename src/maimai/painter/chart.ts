@@ -7,7 +7,7 @@ import { toFullWidth } from "@common/utils/halfFullWidthConvert";
 import type { ModuleObjectFromClassArray, SchemaOfModuleTuple } from "@common/utils/misc";
 import { truncate } from "@common/utils/number";
 import type { Score } from "@maimai/lib/types";
-import { MagicalBackgroundModule } from "@maimai/painter/modules/background/magical";
+import { BACKGROUND_MODULES } from "@maimai/painter/modules/background";
 import { ProfileModule } from "@maimai/painter/modules/profile";
 import { type Database, Difficulty } from "gcm-database/maimai";
 import type { Chart } from "gcm-database-local/maimai";
@@ -18,7 +18,7 @@ import { ChartGridModule } from "./modules/chartGrid";
 import { DetailInfoModule } from "./modules/detailInfo";
 import { MaimaiPainter } from "./painter";
 
-const LOADED_SCHEMAS = [MagicalBackgroundModule, DetailInfoModule, ChartGridModule, ProfileModule, ImageModule, TextModule, HitokotoModule] as const;
+const LOADED_SCHEMAS = [...BACKGROUND_MODULES, DetailInfoModule, ChartGridModule, ProfileModule, ImageModule, TextModule, HitokotoModule] as const;
 
 export class ChartPainter extends MaimaiPainter<typeof ChartPainter.THEME> {
     public static readonly THEME = ThemeManager.BASE_THEME.extend({
